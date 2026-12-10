@@ -37,8 +37,8 @@ if (-not (Test-Path $venvPython)) {
     }
 }
 
-$hasQt = & $venvPython -c 'import PySide6.QtWidgets' 2>$null
-if ($LASTEXITCODE -ne 0) {
+$qtStatus = & $venvPython -c 'import importlib.util; package = importlib.util.find_spec("PySide6"); print("ready" if package and importlib.util.find_spec("PySide6.QtWidgets") else "missing")'
+if ($LASTEXITCODE -ne 0 -or $qtStatus -ne 'ready') {
     & $venvPython -m pip install -r (Join-Path $PSScriptRoot 'requirements-windows.txt')
     if ($LASTEXITCODE -ne 0) {
         throw 'NaeemDL could not install its Windows interface dependencies.'
