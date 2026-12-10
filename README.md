@@ -193,6 +193,17 @@ The setup window guides you through the remaining steps:
 
 The setup window copies the app source from the Windows project folder into `~/NaeemDL` in Ubuntu. The app and Colab CLI run there and WSLg displays the app on the Windows desktop. To launch it later, reopen `desktop/NaeemDL-Windows.cmd` and choose **Launch NaeemDL**.
 
+#### If Ubuntu is not detected
+
+If **Finish Ubuntu setup** and **Install or update runtime** remain disabled, WSL has not registered an Ubuntu distribution yet. Restart Windows if WSL setup requested it. If the setup window still reports no installed distribution, open **PowerShell as Administrator** and run:
+
+```powershell
+wsl.exe --list --online
+wsl.exe --install --distribution Ubuntu
+```
+
+When installation finishes, open **Ubuntu** from the Start menu and complete its first-run username and password setup. Reopen NaeemDL Setup and choose **Verify setup**. The later setup buttons become available after Windows reports Ubuntu configured for WSL 2.
+
 For more platform setup notes, see the [desktop guide](desktop/README.md).
 
 ## Connect Google Drive
