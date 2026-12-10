@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.venv/
+.venv-windows/
+.DS_Store
+desktop/dist/
+*.log
+
+# Local authorization, API tokens, and app state
+cookies.txt
+*_cookies.txt
+*.cookies
+*.token
+github_token.txt
+youtube_po_token.txt
+youtube_visitor_data.txt
+aria2_rpc_secret.txt
+aria2.session
+download_history.json
