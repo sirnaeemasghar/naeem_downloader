@@ -127,14 +127,14 @@ Google's Colab CLI does not currently support native Windows. NaeemDL uses Ubunt
 ### macOS
 
 1. Install Python 3.12 or later.
-2. Clone this repository and open a terminal in the checkout:
+2. Get the project files. To use the ZIP without Git, open the repository on GitHub, select **Code → Download ZIP**, extract it, and open Terminal in the extracted folder. Or, if Git is installed, run:
 
    ```sh
    git clone https://github.com/sirnaeemasghar/naeem_downloader.git
    cd naeem_downloader
    ```
 
-3. Create a virtual environment, install the dependencies, and run NaeemDL:
+3. From the project folder, create a virtual environment, install the dependencies, and run NaeemDL:
 
    ```sh
    python3 -m venv .venv
@@ -153,11 +153,16 @@ sudo apt update
 sudo apt install -y python3 python3-venv libxcb-cursor0 libxkbcommon-x11-0
 ```
 
-Then clone the repository and launch the app:
+Get the project files. To use the ZIP without Git, open the repository on GitHub, select **Code → Download ZIP**, extract it, and open a terminal in the extracted folder. Or, if Git is installed, run:
 
 ```sh
 git clone https://github.com/sirnaeemasghar/naeem_downloader.git
 cd naeem_downloader
+```
+
+From the project folder, create a virtual environment, install the dependencies, and launch the app:
+
+```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r desktop/requirements.txt
 sh desktop/run.sh
