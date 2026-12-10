@@ -165,6 +165,9 @@ class WindowsSetupWindow(QMainWindow):
             return False, False, False
         output = decode_wsl(result.stdout + result.stderr)
         if result.returncode != 0:
+            lowered = output.lower()
+            if "no installed distribution" in lowered or "no distributions are installed" in lowered:
+                return True, False, False
             return False, False, False
         ubuntu_line = next(
             (line.strip().lstrip("*").strip() for line in output.splitlines()
@@ -204,11 +207,18 @@ class WindowsSetupWindow(QMainWindow):
         self.runtime_check = self.runtime_status() if self.ubuntu_uses_wsl2 else "UNKNOWN"
         self.runtime_ready = self.runtime_check == "NAEEMDL_RUNTIME_READY"
 
-        if not self.has_wsl or not self.has_ubuntu:
+        if not self.has_wsl:
             self.install_button.setText("Install WSL 2 + Ubuntu")
             self.install_button.setEnabled(True)
             self.install_detail.setText(
-                "Windows will ask for administrator approval. A restart may be required after installation."
+                "Install WSL 2 and Ubuntu. Windows may ask for administrator approval and a restart."
+            )
+        elif not self.has_ubuntu:
+            self.install_button.setText("Install Ubuntu")
+            self.install_button.setEnabled(True)
+            self.install_detail.setText(
+                "WSL is installed, but no Linux distribution is registered. If this button does not finish Ubuntu setup, "
+                "run wsl --install --distribution Ubuntu in PowerShell, then open Ubuntu from the Start menu."
             )
         elif not self.ubuntu_uses_wsl2:
             self.install_button.setText("Upgrade Ubuntu to WSL 2")
@@ -230,8 +240,13 @@ class WindowsSetupWindow(QMainWindow):
             self.status.setText("WSL is installed, but its Linux desktop support is unavailable. Update WSL and restart it, then verify again.")
         elif self.ubuntu_uses_wsl2:
             self.status.setText("WSL 2 is ready. Finish Ubuntu’s first-run setup, then install the NaeemDL runtime.")
+        elif self.has_wsl and not self.has_ubuntu:
+            self.status.setText(
+                "WSL is installed, but Ubuntu is not registered yet. Install Ubuntu, open it once to finish setup, "
+                "then choose Verify setup."
+            )
         elif self.has_wsl:
-            self.status.setText("Install Ubuntu or upgrade it to WSL 2 to continue.")
+            self.status.setText("Upgrade Ubuntu to WSL 2 to continue.")
         else:
             self.status.setText("NaeemDL needs WSL 2 and Ubuntu before it can connect to Google Colab on Windows.")
 
