@@ -167,20 +167,26 @@ Your Linux desktop may also need a Secret Service keyring to store sign-in crede
 
 ### Windows
 
-1. Install Git, then clone the repository using PowerShell or Git:
+Git is optional. Get the project using either method:
+
+1. **Download ZIP (no Git required):** Open the repository on GitHub, select **Code → Download ZIP**, then extract the ZIP file.
+2. **Clone with Git:** In PowerShell, run:
 
    ```powershell
    git clone https://github.com/sirnaeemasghar/naeem_downloader.git
+   cd naeem_downloader
    ```
 
-2. Open the checkout and double-click `desktop/NaeemDL-Windows.cmd`.
-3. Follow the setup window:
-   - Install WSL 2 and Ubuntu. Windows may ask for administrator approval and a restart.
-   - Open Ubuntu once and create the Linux username and password it requests.
-   - Choose **Install or update runtime**. Ubuntu installs the Linux packages, Python environment, Qt, keyring support, and Colab CLI. Enter the Ubuntu password when `sudo` requests it.
-   - Choose **Verify setup**. When setup is ready, choose **Launch NaeemDL**.
+Open the extracted or cloned project folder, then double-click `desktop/NaeemDL-Windows.cmd`.
 
-The Windows setup window copies the application source from the Windows checkout to `~/NaeemDL` in Ubuntu. The app then runs there and appears on the Windows desktop through WSLg. To open it later, run `desktop/NaeemDL-Windows.cmd` again and choose **Launch NaeemDL**.
+The setup window guides you through the remaining steps:
+
+- Install WSL 2 and Ubuntu. Windows may request administrator approval and a restart.
+- Open Ubuntu once and create the Linux username and password it requests.
+- Return to NaeemDL Setup and choose **Install or update runtime**. Ubuntu installs the Linux packages, Python environment, Qt, keyring support, and Colab CLI. Enter the Ubuntu password when `sudo` requests it.
+- Choose **Verify setup**, then **Launch NaeemDL** after setup is verified.
+
+The setup window copies the app source from the Windows project folder into `~/NaeemDL` in Ubuntu. The app and Colab CLI run there and WSLg displays the app on the Windows desktop. To launch it later, reopen `desktop/NaeemDL-Windows.cmd` and choose **Launch NaeemDL**.
 
 For more platform setup notes, see the [desktop guide](desktop/README.md).
 
